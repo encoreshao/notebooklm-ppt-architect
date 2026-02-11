@@ -1,0 +1,5 @@
+{
+  "name": "NotebookLM PPT Architect",
+  "description": "A professional tool for generating structured Master Prompts for NotebookLM to create perfect presentation outlines based on source documents.",
+  "requestFramePermissions": []
+}
