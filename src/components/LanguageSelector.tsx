@@ -31,7 +31,7 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLanguage, on
             className={`px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all duration-200 ease-out cursor-pointer ${
               isActive
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/60'
+                : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40'
             }`}
           >
             {lang.label}

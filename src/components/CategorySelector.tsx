@@ -62,15 +62,15 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({ currentCategory, on
             onClick={() => onCategorySelect(cat.id)}
             className={`group relative flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl border transition-all duration-200 ease-out cursor-pointer ${
               isActive
-                ? 'border-indigo-200 bg-indigo-50/70 text-indigo-600'
-                : 'border-transparent hover:border-slate-200 bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/80'
+                ? 'border-indigo-200 dark:border-indigo-700 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400'
+                : 'border-transparent hover:border-slate-200 dark:hover:border-slate-600 bg-transparent text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/50'
             }`}
           >
-            <div className={`transition-colors duration-200 ${isActive ? 'text-indigo-600' : ''}`}>
+            <div className={`transition-colors duration-200 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : ''}`}>
               {cat.icon}
             </div>
             <span className={`text-[9px] font-semibold uppercase tracking-wide leading-tight text-center transition-colors duration-200 ${
-              isActive ? 'text-indigo-700' : 'text-slate-500 group-hover:text-slate-700'
+              isActive ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300'
             }`}>
               {cat.label}
             </span>

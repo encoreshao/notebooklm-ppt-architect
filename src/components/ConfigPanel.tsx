@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { PPTConfig, PPTCategory, PPTStyle, PPTTemplate, PPTLanguage } from '../types';
 import Section from './ui/Section';
 import FieldLabel from './ui/FieldLabel';
@@ -15,13 +15,22 @@ interface ConfigPanelProps {
 }
 
 export default function ConfigPanel({ config, isLoading, onConfigChange, onSubmit }: ConfigPanelProps) {
+  const [isFiring, setIsFiring] = useState(false);
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit();
   };
 
+  const handleClick = useCallback(() => {
+    if (isLoading) return;
+    setIsFiring(true);
+    setTimeout(() => setIsFiring(false), 600);
+    onSubmit();
+  }, [isLoading, onSubmit]);
+
   return (
-    <aside className="lg:w-[440px] xl:w-[480px] flex-shrink-0 lg:border-r border-slate-200/60 bg-white/50 lg:overflow-y-auto panel-scroll">
+    <aside className="lg:w-[440px] xl:w-[480px] flex-shrink-0 lg:border-r border-slate-200/60 dark:border-slate-700/40 bg-white/50 dark:bg-slate-900/50 lg:overflow-y-auto panel-scroll transition-colors duration-300">
       <form onSubmit={handleFormSubmit} className="p-5 space-y-6">
 
         {/* Section 1: Source Artifact */}
@@ -94,7 +103,7 @@ export default function ConfigPanel({ config, isLoading, onConfigChange, onSubmi
                   <option value="15页左右">专业均衡 (15页左右)</option>
                   <option value="20页以上">全景深度 (20页以上)</option>
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
@@ -114,12 +123,13 @@ export default function ConfigPanel({ config, isLoading, onConfigChange, onSubmi
         {/* Generate Button */}
         <div className="pt-2 pb-4">
           <button
-            type="submit"
+            type="button"
             disabled={isLoading}
-            className={`group relative w-full py-3.5 rounded-xl font-semibold text-sm text-white transition-all duration-200 transform active:scale-[0.98] cursor-pointer ${
+            onClick={handleClick}
+            className={`generate-btn ${isFiring ? 'is-firing' : ''} group relative w-full py-3.5 rounded-xl font-semibold text-sm text-white transition-all duration-200 cursor-pointer ${
               isLoading
-                ? 'bg-slate-300 cursor-not-allowed'
-                : 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-200/50 hover:shadow-lg hover:shadow-indigo-200/70'
+                ? 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed'
+                : 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-200/50 dark:shadow-indigo-900/30 hover:shadow-lg hover:shadow-indigo-200/70 dark:hover:shadow-indigo-900/50'
             }`}
           >
             <span className="flex items-center justify-center gap-2.5">

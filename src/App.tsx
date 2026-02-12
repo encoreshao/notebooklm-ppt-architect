@@ -3,6 +3,7 @@ import { PPTConfig, PPTStyle, PPTTemplate, PPTCategory, PPTLanguage, ArchitectRe
 import { generateMasterPrompt } from './services/aiService';
 import { useToast } from './hooks/useToast';
 import { useSettings } from './hooks/useSettings';
+import { useTheme } from './hooks/useTheme';
 import Header from './components/Header';
 import ConfigPanel from './components/ConfigPanel';
 import ResultPanel from './components/ResultPanel';
@@ -29,6 +30,7 @@ const App: React.FC = () => {
   const resultRef = useRef<HTMLDivElement>(null);
   const toast = useToast();
   const { settings, updateProvider, updateApiKey } = useSettings();
+  const { resolved: theme, toggleTheme } = useTheme();
 
   /* ─── Config field updater ─── */
   const handleConfigChange = useCallback(<K extends keyof PPTConfig>(key: K, value: PPTConfig[K]) => {
@@ -75,10 +77,12 @@ const App: React.FC = () => {
   }, [result, toast]);
 
   return (
-    <div className="min-h-screen lg:h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen lg:h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] transition-colors duration-300">
       <Header
         currentProvider={settings.provider}
         hasApiKey={!!settings.apiKey}
+        theme={theme}
+        onThemeToggle={toggleTheme}
         onSettingsClick={() => setSettingsOpen(true)}
       />
       <ToastContainer toasts={toast.toasts} onDismiss={toast.removeToast} />

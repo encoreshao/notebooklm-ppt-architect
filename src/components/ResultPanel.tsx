@@ -13,11 +13,11 @@ interface ResultPanelProps {
 
 export default function ResultPanel({ result, config, isLoading, copied, onCopy, resultRef }: ResultPanelProps) {
   return (
-    <main className="flex-1 lg:overflow-y-auto panel-scroll relative">
+    <main className="flex-1 lg:overflow-y-auto panel-scroll relative transition-colors duration-300">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-[15%] -right-[10%] w-[40%] h-[40%] bg-gradient-to-bl from-indigo-50/50 to-violet-50/30 rounded-full blur-[80px]" />
-        <div className="absolute -bottom-[10%] -left-[5%] w-[30%] h-[30%] bg-gradient-to-tr from-violet-50/40 to-transparent rounded-full blur-[60px]" />
+        <div className="absolute -top-[15%] -right-[10%] w-[40%] h-[40%] bg-gradient-to-bl from-indigo-50/50 dark:from-indigo-950/20 to-violet-50/30 dark:to-violet-950/10 rounded-full blur-[80px]" />
+        <div className="absolute -bottom-[10%] -left-[5%] w-[30%] h-[30%] bg-gradient-to-tr from-violet-50/40 dark:from-violet-950/15 to-transparent rounded-full blur-[60px]" />
       </div>
 
       <div ref={resultRef} className="relative p-6 lg:p-8 xl:p-10">
@@ -39,37 +39,39 @@ function ResultContent({ result, config, copied, onCopy }: {
   onCopy: () => void;
 }) {
   return (
-    <div className="animate-fade-in-up space-y-6 max-w-4xl">
+    <div className="space-y-6">
       {/* Architecture Reasoning */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-indigo-50 to-transparent rounded-bl-full opacity-60 pointer-events-none" aria-hidden="true" />
+      <div className="architecture-card bg-white dark:bg-slate-800/80 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/50 relative overflow-hidden transition-colors duration-300">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-indigo-50 dark:from-indigo-900/20 to-transparent rounded-bl-full opacity-60 pointer-events-none" aria-hidden="true" />
         <div className="relative">
           <div className="flex items-center gap-2.5 mb-4">
             <div className="w-1 h-6 bg-gradient-to-b from-indigo-600 to-violet-500 rounded-full" />
-            <h2 className="text-base font-bold text-slate-900 tracking-tight">架构逻辑解析</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">架构逻辑解析</h2>
           </div>
-          <div className="text-slate-600 text-sm leading-relaxed font-medium bg-indigo-50/30 p-4 rounded-xl border border-indigo-100/50">
+          <div className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-medium bg-indigo-50/30 dark:bg-indigo-950/20 p-4 rounded-xl border border-indigo-100/50 dark:border-indigo-800/30">
             {result.architectureReasoning}
           </div>
         </div>
       </div>
 
       {/* Master Prompt */}
-      <div className="glass-card-dark rounded-2xl p-6 relative overflow-hidden">
+      <div className="master-prompt-card glass-card-dark rounded-2xl p-6 relative overflow-hidden">
+        {/* Sweep shine effect */}
+        <div className="sweep-shine" aria-hidden="true" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-indigo-600/8 rounded-full blur-[100px] -mr-48 -mt-48 pointer-events-none" aria-hidden="true" />
 
         <div className="relative z-10">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+          <div className="master-prompt-header flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
               <h2 className="text-base font-bold text-white tracking-tight">Master Prompt</h2>
-              <p className="text-indigo-400/70 font-semibold text-[9px] uppercase tracking-[0.2em] mt-0.5">Architect Blueprint</p>
+              <p className="master-prompt-badge bg-gradient-to-r from-indigo-400/70 via-violet-400/70 to-indigo-400/70 text-gradient font-semibold text-[9px] uppercase tracking-[0.2em] mt-0.5">Architect Blueprint</p>
             </div>
             <CopyButton copied={copied} onCopy={onCopy} />
           </div>
 
           {/* Code Block */}
-          <div className="bg-black/30 backdrop-blur-xl rounded-xl p-5 border border-white/5 ring-1 ring-white/[0.03]">
+          <div className="master-prompt-code bg-black/30 backdrop-blur-xl rounded-xl p-5 border border-white/5 ring-1 ring-white/[0.03]">
             <div className="max-h-[60vh] overflow-y-auto custom-scrollbar pr-3">
               <code className="text-indigo-200/80 whitespace-pre-wrap font-mono text-[12px] leading-[1.9] block">
                 {result.masterPrompt}
@@ -78,10 +80,10 @@ function ResultContent({ result, config, copied, onCopy }: {
           </div>
 
           {/* Footer Tags */}
-          <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+          <div className="master-prompt-footer mt-5 pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               {[config.category, config.style, config.language].map((tag, idx) => (
-                <span key={idx} className="px-2.5 py-1 bg-white/5 rounded-md text-[9px] text-indigo-300/70 font-semibold uppercase tracking-wider border border-white/5">
+                <span key={idx} className="master-prompt-tag px-2.5 py-1 bg-white/5 rounded-md text-[9px] text-indigo-300/70 font-semibold uppercase tracking-wider border border-white/5" style={{ animationDelay: `${0.8 + idx * 0.1}s` }}>
                   {tag.toString().split(' ')[0]}
                 </span>
               ))}

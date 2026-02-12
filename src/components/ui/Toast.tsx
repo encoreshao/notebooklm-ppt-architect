@@ -21,10 +21,10 @@ const icons: Record<ToastType, React.ReactNode> = {
   ),
 };
 
-const colorMap: Record<ToastType, { bg: string; border: string; text: string; icon: string; shadow: string }> = {
-  error:   { bg: 'bg-white',    border: 'border-rose-200',    text: 'text-rose-700',    icon: 'text-rose-500',    shadow: 'shadow-rose-100/50' },
-  success: { bg: 'bg-white', border: 'border-emerald-200', text: 'text-emerald-700', icon: 'text-emerald-500', shadow: 'shadow-emerald-100/50' },
-  info:    { bg: 'bg-white',    border: 'border-blue-200',    text: 'text-blue-700',    icon: 'text-blue-500',    shadow: 'shadow-blue-100/50' },
+const colorMap: Record<ToastType, { bg: string; border: string; text: string; icon: string }> = {
+  error:   { bg: 'bg-white dark:bg-slate-800',    border: 'border-rose-200 dark:border-rose-800',    text: 'text-rose-700 dark:text-rose-300',    icon: 'text-rose-500 dark:text-rose-400' },
+  success: { bg: 'bg-white dark:bg-slate-800', border: 'border-emerald-200 dark:border-emerald-800', text: 'text-emerald-700 dark:text-emerald-300', icon: 'text-emerald-500 dark:text-emerald-400' },
+  info:    { bg: 'bg-white dark:bg-slate-800',    border: 'border-blue-200 dark:border-blue-800',    text: 'text-blue-700 dark:text-blue-300',    icon: 'text-blue-500 dark:text-blue-400' },
 };
 
 /* ─── Single Toast Item ─── */

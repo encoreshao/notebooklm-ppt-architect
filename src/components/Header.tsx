@@ -4,48 +4,67 @@ import { AIProvider } from '../types';
 interface HeaderProps {
   currentProvider: AIProvider;
   hasApiKey: boolean;
+  theme: 'light' | 'dark';
+  onThemeToggle: () => void;
   onSettingsClick: () => void;
 }
 
-const PROVIDER_LABELS: Record<AIProvider, { label: string; color: string }> = {
-  [AIProvider.Gemini]: { label: 'Gemini', color: 'text-blue-600' },
-  [AIProvider.OpenAI]: { label: 'OpenAI', color: 'text-emerald-600' },
-  [AIProvider.Claude]: { label: 'Claude', color: 'text-orange-600' },
+const PROVIDER_LABELS: Record<AIProvider, { label: string; color: string; darkColor: string }> = {
+  [AIProvider.Gemini]: { label: 'Gemini', color: 'text-blue-600', darkColor: 'dark:text-blue-400' },
+  [AIProvider.OpenAI]: { label: 'OpenAI', color: 'text-emerald-600', darkColor: 'dark:text-emerald-400' },
+  [AIProvider.Claude]: { label: 'Claude', color: 'text-orange-600', darkColor: 'dark:text-orange-400' },
 };
 
-const Header: React.FC<HeaderProps> = ({ currentProvider, hasApiKey, onSettingsClick }) => {
+const Header: React.FC<HeaderProps> = ({ currentProvider, hasApiKey, theme, onThemeToggle, onSettingsClick }) => {
   const providerInfo = PROVIDER_LABELS[currentProvider];
 
   return (
     <header className="header-bar sticky top-0 z-50 h-14 flex items-center justify-between px-5 lg:px-6">
-      {/* Left: Logo */}
+      {/* Left: Logo + Brand */}
       <div className="flex items-center gap-3">
-        <div className="header-logo w-8 h-8 rounded-xl flex items-center justify-center">
+        <div className="header-logo w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0">
           <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
           </svg>
         </div>
-        <div className="flex items-baseline gap-2">
-          <span className="font-bold text-[15px] text-slate-900 tracking-tight">PPT Architect</span>
+        <div className="flex items-center gap-2.5">
+          <span className="font-bold text-[15px] text-slate-900 dark:text-white tracking-tight">PPT Architect</span>
           <span className="header-divider hidden sm:block" />
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider hidden sm:inline">Prompt Engine</span>
+          <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider hidden sm:inline">Prompt Engine</span>
         </div>
       </div>
 
-      {/* Right: Provider badge + Settings */}
-      <div className="flex items-center gap-3">
+      {/* Right: Provider + Theme + Settings */}
+      <div className="flex items-center gap-1.5">
         {/* Provider chip */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-100">
-          <div className={`w-1.5 h-1.5 rounded-full ${hasApiKey ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'}`} />
-          <span className={`text-[10px] font-bold uppercase tracking-wider ${providerInfo.color}`}>
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+          <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${hasApiKey ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'}`} />
+          <span className={`text-[10px] font-bold uppercase tracking-wider ${providerInfo.color} ${providerInfo.darkColor}`}>
             {providerInfo.label}
           </span>
         </div>
 
+        {/* Theme toggle */}
+        <button
+          onClick={onThemeToggle}
+          className="header-icon-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer"
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? (
+            <svg className="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+          ) : (
+            <svg className="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          )}
+        </button>
+
         {/* Settings button */}
         <button
           onClick={onSettingsClick}
-          className="header-settings-btn w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer"
+          className="header-icon-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer"
           aria-label="Settings"
         >
           <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">

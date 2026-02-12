@@ -3,7 +3,7 @@ import React from 'react';
 const GRADIENT_MAP: Record<string, string> = {
   '01': 'from-indigo-600 to-indigo-700',
   '02': 'from-violet-600 to-violet-700',
-  '03': 'from-slate-700 to-slate-800',
+  '03': 'from-slate-700 to-slate-800 dark:from-slate-500 dark:to-slate-600',
 };
 
 interface SectionProps {
@@ -23,8 +23,8 @@ export default function Section({ number, title, subtitle, children }: SectionPr
           {number}
         </span>
         <div>
-          <h2 className="text-sm font-bold text-slate-900 tracking-tight">{title}</h2>
-          <p className="text-[9px] text-slate-400 font-medium uppercase tracking-[0.1em]">{subtitle}</p>
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight">{title}</h2>
+          <p className="text-[9px] text-slate-400 dark:text-slate-500 font-medium uppercase tracking-[0.1em]">{subtitle}</p>
         </div>
       </div>
       {children}
