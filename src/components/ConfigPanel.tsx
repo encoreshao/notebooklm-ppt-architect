@@ -30,98 +30,101 @@ export default function ConfigPanel({ config, isLoading, onConfigChange, onSubmi
   }, [isLoading, onSubmit]);
 
   return (
-    <aside className="lg:w-[440px] xl:w-[480px] flex-shrink-0 lg:border-r border-slate-200/60 dark:border-slate-700/40 bg-white/50 dark:bg-slate-900/50 lg:overflow-y-auto panel-scroll transition-colors duration-300">
-      <form onSubmit={handleFormSubmit} className="p-5 space-y-6">
+    <aside className="lg:w-[440px] xl:w-[480px] flex-shrink-0 lg:border-r border-slate-200/60 dark:border-slate-700/40 bg-white/50 dark:bg-slate-900/50 transition-colors duration-300 flex flex-col lg:overflow-hidden">
+      {/* ─── Scrollable config area ─── */}
+      <form onSubmit={handleFormSubmit} className="flex flex-col flex-1 lg:min-h-0">
+        <div className="flex-1 lg:overflow-y-auto panel-scroll p-5 space-y-6">
 
-        {/* Section 1: Source Artifact */}
-        <Section number="01" title="内容原型" subtitle="Source Artifact">
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-              <FieldLabel>NotebookLM 源原型</FieldLabel>
-              <CategorySelector
-                currentCategory={config.category}
-                onCategorySelect={(v) => onConfigChange('category', v)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <FieldLabel>项目 / 汇报名称</FieldLabel>
-              <input
-                type="text"
-                placeholder="例如：2025 全球数字化转型战略"
-                className="input-field"
-                value={config.context}
-                onChange={(e) => onConfigChange('context', e.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <FieldLabel>核心受众</FieldLabel>
-              <input
-                type="text"
-                placeholder="例如：集团董事会、投资人"
-                className="input-field"
-                value={config.audience}
-                onChange={(e) => onConfigChange('audience', e.target.value)}
-              />
-            </div>
-          </div>
-        </Section>
-
-        {/* Section 2: Style & Template */}
-        <Section number="02" title="叙事与视觉" subtitle="Style & Template">
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-              <FieldLabel>叙事逻辑</FieldLabel>
-              <PresetStyles
-                currentStyle={config.style}
-                onStyleSelect={(v) => onConfigChange('style', v)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <FieldLabel>视觉模板</FieldLabel>
-              <TemplateSelector
-                currentTemplate={config.template}
-                customUrl={config.customTemplateUrl || ''}
-                onTemplateSelect={(v) => onConfigChange('template', v)}
-                onCustomUrlChange={(v) => onConfigChange('customTemplateUrl', v)}
-              />
-            </div>
-          </div>
-        </Section>
-
-        {/* Section 3: Output Config */}
-        <Section number="03" title="输出配置" subtitle="Output Config">
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-              <FieldLabel>穿透深度</FieldLabel>
-              <div className="relative">
-                <select
-                  className="input-field appearance-none cursor-pointer pr-9"
-                  value={config.length}
-                  onChange={(e) => onConfigChange('length', e.target.value)}
-                >
-                  <option value="10页以内">精简高效 (10页以内)</option>
-                  <option value="15页左右">专业均衡 (15页左右)</option>
-                  <option value="20页以上">全景深度 (20页以上)</option>
-                </select>
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
+          {/* Section 1: Source Artifact */}
+          <Section number="01" title="内容原型" subtitle="Source Artifact">
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <FieldLabel>NotebookLM 源原型</FieldLabel>
+                <CategorySelector
+                  currentCategory={config.category}
+                  onCategorySelect={(v) => onConfigChange('category', v)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel>项目 / 汇报名称</FieldLabel>
+                <input
+                  type="text"
+                  placeholder="例如：2025 全球数字化转型战略"
+                  className="input-field"
+                  value={config.context}
+                  onChange={(e) => onConfigChange('context', e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel>核心受众</FieldLabel>
+                <input
+                  type="text"
+                  placeholder="例如：集团董事会、投资人"
+                  className="input-field"
+                  value={config.audience}
+                  onChange={(e) => onConfigChange('audience', e.target.value)}
+                />
               </div>
             </div>
-            <div className="space-y-1.5">
-              <FieldLabel>输出语言</FieldLabel>
-              <LanguageSelector
-                currentLanguage={config.language}
-                onLanguageSelect={(v) => onConfigChange('language', v)}
-              />
-            </div>
-          </div>
-        </Section>
+          </Section>
 
-        {/* Generate Button */}
-        <div className="pt-2 pb-4">
+          {/* Section 2: Style & Template */}
+          <Section number="02" title="叙事与视觉" subtitle="Style & Template">
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <FieldLabel>叙事逻辑</FieldLabel>
+                <PresetStyles
+                  currentStyle={config.style}
+                  onStyleSelect={(v) => onConfigChange('style', v)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel>视觉模板</FieldLabel>
+                <TemplateSelector
+                  currentTemplate={config.template}
+                  customUrl={config.customTemplateUrl || ''}
+                  onTemplateSelect={(v) => onConfigChange('template', v)}
+                  onCustomUrlChange={(v) => onConfigChange('customTemplateUrl', v)}
+                />
+              </div>
+            </div>
+          </Section>
+
+          {/* Section 3: Output Config */}
+          <Section number="03" title="输出配置" subtitle="Output Config">
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <FieldLabel>穿透深度</FieldLabel>
+                <div className="relative">
+                  <select
+                    className="input-field appearance-none cursor-pointer pr-9"
+                    value={config.length}
+                    onChange={(e) => onConfigChange('length', e.target.value)}
+                  >
+                    <option value="10页以内">精简高效 (10页以内)</option>
+                    <option value="15页左右">专业均衡 (15页左右)</option>
+                    <option value="20页以上">全景深度 (20页以上)</option>
+                  </select>
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel>输出语言</FieldLabel>
+                <LanguageSelector
+                  currentLanguage={config.language}
+                  onLanguageSelect={(v) => onConfigChange('language', v)}
+                />
+              </div>
+            </div>
+          </Section>
+        </div>
+
+        {/* ─── Sticky bottom button ─── */}
+        <div className="flex-shrink-0 px-5 py-4 border-t border-slate-200/60 dark:border-slate-700/40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
           <button
             type="button"
             disabled={isLoading}
